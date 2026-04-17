@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>beerthirst.com | Premium Craft Beer Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space_Grotesk:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed": "#aaedff",
+                        "on-error": "#690005",
+                        "outline-variant": "#504532",
+                        "surface-variant": "#353534",
+                        "tertiary-container": "#04dcff",
+                        "background": "#131313",
+                        "surface-container-high": "#2a2a2a",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-primary": "#795900",
+                        "on-primary": "#402d00",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#ffbf00",
+                        "secondary-fixed": "#ffe088",
+                        "on-secondary": "#3c2f00",
+                        "on-primary-fixed-variant": "#5c4300",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "secondary": "#e9c349",
+                        "surface-tint": "#fbbc00",
+                        "surface-container-highest": "#353534",
+                        "primary": "#ffe2ab",
+                        "on-background": "#e5e2e1",
+                        "on-surface-variant": "#d4c5ab",
+                        "tertiary": "#b4efff",
+                        "on-secondary-container": "#342800",
+                        "outline": "#9c8f78",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed-dim": "#fbbc00",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-dim": "#131313",
+                        "on-tertiary-fixed": "#001f26",
+                        "on-tertiary": "#003640",
+                        "on-primary-container": "#6d5000",
+                        "on-primary-fixed": "#261a00",
+                        "error": "#ffb4ab",
+                        "on-tertiary-container": "#005d6d",
+                        "surface-bright": "#3a3939",
+                        "primary-fixed": "#ffdfa0",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#af8d11",
+                        "tertiary-fixed-dim": "#00d9fc",
+                        "on-tertiary-fixed-variant": "#004e5c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 0.5px solid rgba(255, 226, 171, 0.2);
+        }
+
+        .ticker-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Logo Marquee */
+        .logo-marquee {
+            overflow: hidden;
+            position: relative;
+            padding: 1rem 0;
+            mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+        }
+
+        .logo-track {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            width: max-content;
+            animation: logo-scroll 60s linear infinite;
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .logo-track-reverse {
+            animation: logo-scroll-reverse 60s linear infinite;
+        }
+
+        .logo-marquee:hover .logo-track {
+            animation-play-state: paused;
+        }
+
+        .logo-item {
+            height: 220px;
+            width: auto;
+            object-fit: contain;
+            filter: invert(1) brightness(0.75);
+            opacity: 0.55;
+            transition: opacity 0.4s ease, filter 0.4s ease;
+            flex-shrink: 0;
+        }
+
+        .logo-item:hover {
+            opacity: 1;
+            filter: invert(1) brightness(1);
+        }
+
+        @keyframes logo-scroll {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
+            to {
+                transform: translate3d(calc(-50% - 2rem), 0, 0);
+            }
+        }
+
+        @keyframes logo-scroll-reverse {
+            from {
+                transform: translate3d(calc(-50% - 2rem), 0, 0);
+            }
+            to {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body overflow-x-hidden selection:bg-primary selection:text-on-primary">
+    <!-- Top Market Ticker -->
+    <div
+        class="fixed top-0 w-full z-[60] bg-surface-container-lowest h-8 flex items-center border-b border-outline-variant/10 overflow-hidden">
+        <div class="ticker-wrap flex items-center">
+            <div class="ticker-move flex gap-12 items-center px-4">
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    FREMONT BREWING <span class="text-on-surface">— Dark Star Imperial Stout Now Available</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    MODERN TIMES <span class="text-on-surface">— Fruitlands Summer Gose Series Dropping Friday</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    ALMANAC BEER <span class="text-on-surface">— Farmer's Reserve Plum Now Shipping Nationwide</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    FIRESTONE WALKER <span class="text-on-surface">— Parabola 2025 Barrel-Aged Release This Saturday</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    KONA BREWING <span class="text-on-surface">— Big Wave Golden Ale Summer 12-Pack In Store</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    THE BRUERY <span class="text-on-surface">— Black Tuesday 2025 Membership Pre-Sale Open</span>
+                </span>
+                <!-- Duplicate for seamless loop -->
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    FREMONT BREWING <span class="text-on-surface">— Dark Star Imperial Stout Now Available</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    MODERN TIMES <span class="text-on-surface">— Fruitlands Summer Gose Series Dropping Friday</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    ALMANAC BEER <span class="text-on-surface">— Farmer's Reserve Plum Now Shipping Nationwide</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    FIRESTONE WALKER <span class="text-on-surface">— Parabola 2025 Barrel-Aged Release This Saturday</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    KONA BREWING <span class="text-on-surface">— Big Wave Golden Ale Summer 12-Pack In Store</span>
+                </span>
+                <span class="font-label text-[10px] tracking-widest text-secondary flex items-center gap-2">
+                    <span class="w-1 h-1 rounded-full bg-primary-container"></span>
+                    THE BRUERY <span class="text-on-surface">— Black Tuesday 2025 Membership Pre-Sale Open</span>
+                </span>
+            </div>
+        </div>
+    </div>
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-8 w-full z-50 bg-surface/80 dark:bg-[#131313]/80 backdrop-blur-[20px] shadow-[0_40px_60px_-15px_rgba(251,188,0,0.06)] border-b-[0.5px] border-[#FFE2AB]/20 h-16">
+        <div class="flex justify-between items-center w-full px-8 h-full max-w-[1920px] mx-auto">
+            <div class="text-xl font-bold tracking-tighter text-[#FFE2AB] font-headline">beerthirst.com</div>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="font-['Inter'] font-medium tracking-tight text-[#FFE2AB] border-b-2 border-[#FFE2AB] pb-1"
+                    href="#">Discover</a>
+                <a class="font-['Inter'] font-medium tracking-tight text-[#E5E2E1]/60 hover:text-[#E5E2E1] transition-all duration-300"
+                    href="#">New Releases</a>
+                <a class="font-['Inter'] font-medium tracking-tight text-[#E5E2E1]/60 hover:text-[#E5E2E1] transition-all duration-300"
+                    href="#">Breweries</a>
+                <a class="font-['Inter'] font-medium tracking-tight text-[#E5E2E1]/60 hover:text-[#E5E2E1] transition-all duration-300"
+                    href="#">About</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-4 text-[#FFE2AB]">
+                    <span
+                        class="material-symbols-outlined cursor-pointer hover:bg-white/10 p-2 rounded-full transition-all duration-300">search</span>
+                    <span
+                        class="material-symbols-outlined cursor-pointer hover:bg-white/10 p-2 rounded-full transition-all duration-300">notifications</span>
+                </div>
+                <button
+                    class="bg-primary-container text-on-primary-fixed px-6 py-2 rounded-md font-label text-xs font-bold tracking-widest hover:scale-95 active:scale-90 transition-transform">
+                    SIGN UP
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover brightness-[0.3]"
+                data-alt="Cinematic wide shot of a modern minimalist taproom with brass fixtures, ambient warm lighting, and a polished concrete bar at twilight."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzLLbzqgxPYmS_6zvKq-NJRRLQNfhqeX-GDIdXvMTvxCuY9rG064cjqbklLDXbSnQM6iiCQ-nnVUEUTJUXhrQqvnrctapLR1onPYeTJcCn5KGhuRaFsdLM2OCA0v0KvZtQjVZbb3Jz1yRQ1tAbR7sWxE5uQTjQljNe9jto5peMdgyoRP6bBM-JlooJWLGIaDdf9b4sfCXje-_CMMnM_L1qLM_i2to-OiO7H2OZ0R0Reb-e-PJ-iORrcYunJ4c2P5B-IFzNVy0FHCI" />
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/40 to-surface"></div>
+        </div>
+        <div class="relative z-10 text-center max-w-4xl px-6">
+            <span class="font-label text-primary-container tracking-[0.4em] uppercase text-sm mb-6 block">Craft Beer Discovery Platform</span>
+            <h1 class="text-7xl md:text-9xl font-headline font-extrabold tracking-tighter text-on-surface mb-8">
+                Quench Your <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">Craft
+                    Beer</span> Thirst
+            </h1>
+            <p class="text-xl text-on-surface-variant font-light leading-relaxed max-w-2xl mx-auto mb-12">
+                Discover the best craft breweries, track new releases, and find your next favorite beer.
+                Curated for enthusiasts who demand more from every pour.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <button
+                    class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-label font-bold px-10 py-4 rounded-md tracking-widest hover:brightness-110 transition-all">
+                    EXPLORE BREWERIES
+                </button>
+                <button
+                    class="glass-panel border border-primary/20 text-primary font-label font-bold px-10 py-4 rounded-md tracking-widest hover:bg-white/5 transition-all">
+                    NEW RELEASES
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-10 flex items-end gap-8">
+            <div class="border-l border-primary/30 pl-4">
+                <div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Partner Breweries
+                </div>
+                <div class="font-headline font-bold text-2xl text-primary">140+</div>
+            </div>
+            <div class="border-l border-primary/30 pl-4">
+                <div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Beers Rated
+                </div>
+                <div class="font-headline font-bold text-2xl text-primary">12,840</div>
+            </div>
+        </div>
+    </section>
+    <!-- Brand Gallery -->
+    <section class="py-20 bg-surface-container-lowest overflow-hidden">
+        <div class="max-w-[1920px] mx-auto px-8">
+            <div class="flex justify-between items-end mb-14 border-b border-outline-variant/10 pb-8">
+                <div>
+                    <h2 class="text-4xl font-headline font-bold tracking-tight mb-2">Prime Partners</h2>
+                    <p class="font-label text-on-surface-variant uppercase tracking-widest text-xs">Tier 1 Institutional
+                        Breweries</p>
+                </div>
+                <a class="text-primary font-label text-sm tracking-widest flex items-center gap-2 group" href="#">
+                    ALL PARTNERS <span
+                        class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+        <!-- Row 1 - scrolls left -->
+        <div class="logo-marquee mb-6">
+            <div class="logo-track">
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c728117237f.png" alt="Jolly Pumpkin" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2dc56ad279081ade40.png" alt="North Coast Brewing" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e9e.png" alt="Ecliptic Brewing" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c1.png" alt="Partner Brewery 4" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d50b9a3263a4b9ef3.png" alt="Partner Brewery 5" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c7281172388.png" alt="Partner Brewery 6" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243b.png" alt="Partner Brewery 7" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c3.png" alt="Partner Brewery 8" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243c.png" alt="Partner Brewery 9" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243d.png" alt="Partner Brewery 10" class="logo-item" />
+                <!-- Duplicate for seamless loop -->
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c728117237f.png" alt="Jolly Pumpkin" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2dc56ad279081ade40.png" alt="North Coast Brewing" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e9e.png" alt="Ecliptic Brewing" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c1.png" alt="Partner Brewery 4" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d50b9a3263a4b9ef3.png" alt="Partner Brewery 5" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c7281172388.png" alt="Partner Brewery 6" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243b.png" alt="Partner Brewery 7" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c3.png" alt="Partner Brewery 8" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243c.png" alt="Partner Brewery 9" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243d.png" alt="Partner Brewery 10" class="logo-item" />
+            </div>
+        </div>
+        <!-- Row 2 - scrolls right (reverse) -->
+        <div class="logo-marquee logo-marquee-reverse">
+            <div class="logo-track logo-track-reverse">
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e97.png" alt="Partner Brewery 11" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d12a3b92a6809a3dd.png" alt="Partner Brewery 12" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243a.png" alt="Partner Brewery 13" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c7281172381.png" alt="Partner Brewery 14" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d2c135a8c838d58b9.png" alt="Partner Brewery 15" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e96.png" alt="Partner Brewery 16" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c728117237e.png" alt="Partner Brewery 17" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d12a3b92a6809a3de.png" alt="Partner Brewery 18" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c0.png" alt="Partner Brewery 19" class="logo-item" />
+                <!-- Duplicate for seamless loop -->
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e97.png" alt="Partner Brewery 11" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d12a3b92a6809a3dd.png" alt="Partner Brewery 12" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2da2661c2e8f8e243a.png" alt="Partner Brewery 13" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c7281172381.png" alt="Partner Brewery 14" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d2c135a8c838d58b9.png" alt="Partner Brewery 15" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d8696a78b8d584e96.png" alt="Partner Brewery 16" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d0b562c728117237e.png" alt="Partner Brewery 17" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d12a3b92a6809a3de.png" alt="Partner Brewery 18" class="logo-item" />
+                <img src="https://assets.cdn.filesafe.space/dnkuHamXv17AFus7N0Pa/media/69e0fb2d83b092a6c7afa6c0.png" alt="Partner Brewery 19" class="logo-item" />
+            </div>
+        </div>
+    </section>
+    <!-- News & Industry -->
+    <section class="py-24 px-8">
+        <div class="max-w-[1920px] mx-auto flex flex-col md:flex-row gap-16">
+            <div class="md:w-1/3">
+                <div class="sticky top-32">
+                    <h2 class="text-6xl font-headline font-bold tracking-tighter mb-8 leading-tight">What's
+                        Brewing</h2>
+                    <p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                        The latest from the craft beer world — new releases, seasonal drops, brewery openings,
+                        and the trends shaping what's on tap.
+                    </p>
+                    <div class="p-8 border border-outline-variant/20 rounded-xl bg-surface-container-low">
+                        <span class="font-label text-primary uppercase tracking-[0.2em] text-[10px] mb-4 block">Trending
+                            Now</span>
+                        <h4 class="font-headline font-bold text-xl mb-2 text-on-surface">Cold IPA Takes Over Summer</h4>
+                        <p class="text-sm text-on-surface-variant/80">The hybrid style blending lager crispness with IPA hops
+                            is the fastest-growing category in craft beer this season.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-2/3 flex flex-col gap-8">
+                <!-- News Item 1 -->
+                <div class="relative group overflow-hidden rounded-xl h-[400px]">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Extreme macro shot of golden hops with crystalline resin and morning dew on a dark, moody background."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOVfiJDEbvjaOTyovtBQz1suRFYcvykrz_585MN62hlPwT1y4mu-UvsEGj8ZkZGmEFQbayErjNQ1GqQ_AfJbduebeN048nhVBuJdq_NyDx1rZlMxmt99tgaxE31numRJNXs1lQSTQt_usu4_FOJsvpeS02XJCK_GS1yf6z2MihkxRLKV8yRkBEx62ezd0NeMvy6AAvTUL54HGOnjSvLJEe3QtOT9o5tLlBrMnnILtB26wSzmMRAiIWbhw344aXWcw1d3fzaB4Y7Yc" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-10 max-w-xl">
+                        <span
+                            class="bg-primary/20 backdrop-blur-md text-primary px-3 py-1 font-label text-[10px] tracking-widest mb-4 inline-block">HOP
+                            HARVEST</span>
+                        <h3 class="text-4xl font-headline font-bold text-white mb-4">Inside the 2025 Hop Harvest:
+                            What It Means for Your Favorite IPAs</h3>
+                        <p class="text-on-surface/80 line-clamp-2">This year's Citra and Mosaic yields are shaping up to
+                            deliver some of the most aromatic beers we've seen in a decade.</p>
+                    </div>
+                </div>
+                <!-- News Item 2 -->
+                <div class="relative group overflow-hidden rounded-xl h-[400px]">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        data-alt="Dramatic 3D product render of a sleek black aluminum beer can with gold foil embossing, floating in dark void with soft rim lighting."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfED1Kxg0jZI0RtqdlQUoiaLrpmCTON6lqRCKaXdvOj3QDoq2Mq5hGXk-2kuCOHW9Am9hV4zD85WuKN1eKwAJs4VTV7CTnvzzitMympJAq7Zba9YEFlHIEcND66uIv7BCj4KlbktbhgZReRgMdnDEGKSclDwzycS2vCCNOU7oQYOt7WOeTbew8Z-kZHQa9PImuoZV2VCXHUea3TwSgK_ioxZNN2WzBk6rM90rFnt_CA5G3Ed8qqrly6Ur5x97-jGZKgSQ364nm5Kw" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-10 max-w-xl">
+                        <span
+                            class="bg-primary/20 backdrop-blur-md text-primary px-3 py-1 font-label text-[10px] tracking-widest mb-4 inline-block">NEW
+                            RELEASE</span>
+                        <h3 class="text-4xl font-headline font-bold text-white mb-4">Firestone Walker Parabola 2025:
+                            First Look & Tasting Notes</h3>
+                        <p class="text-on-surface/80 line-clamp-2">The legendary barrel-aged imperial stout returns
+                            with notes of dark chocolate, espresso, and vanilla. Available this Saturday.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Enthusiast Tools -->
+    <section class="py-24 bg-surface-container-low border-y border-outline-variant/10">
+        <div class="max-w-[1920px] mx-auto px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Latest Drops -->
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-4 mb-10">
+                        <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                        <h2 class="text-3xl font-headline font-bold">Latest Drops</h2>
+                        <span class="font-label text-[10px] text-on-surface-variant uppercase ml-auto">Fresh
+                            Releases • Updated Today</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-outline-variant/20">
+                                    <th
+                                        class="py-4 font-label text-xs tracking-widest text-on-surface-variant uppercase">
+                                        Brewery</th>
+                                    <th
+                                        class="py-4 font-label text-xs tracking-widest text-on-surface-variant uppercase">
+                                        Beer Name</th>
+                                    <th
+                                        class="py-4 font-label text-xs tracking-widest text-on-surface-variant uppercase">
+                                        Style</th>
+                                    <th
+                                        class="py-4 font-label text-xs tracking-widest text-on-surface-variant uppercase">
+                                        ABV</th>
+                                    <th
+                                        class="py-4 font-label text-xs tracking-widest text-on-surface-variant uppercase text-right">
+                                        Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/10">
+                                <tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+                                    <td class="py-5 font-label text-xs text-primary">Fremont</td>
+                                    <td class="py-5 font-headline font-bold">Dark Star</td>
+                                    <td class="py-5"><span
+                                            class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded font-label text-[10px] uppercase">Imperial
+                                            Stout</span></td>
+                                    <td class="py-5 font-label text-sm">11.4%</td>
+                                    <td class="py-5 text-right font-label text-sm text-primary-container">LIMITED</td>
+                                </tr>
+                                <tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+                                    <td class="py-5 font-label text-xs text-primary">Modern Times</td>
+                                    <td class="py-5 font-headline font-bold">Fruitlands</td>
+                                    <td class="py-5"><span
+                                            class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded font-label text-[10px] uppercase">Gose</span>
+                                    </td>
+                                    <td class="py-5 font-label text-sm">4.8%</td>
+                                    <td class="py-5 text-right font-label text-sm">Available</td>
+                                </tr>
+                                <tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+                                    <td class="py-5 font-label text-xs text-primary">Firestone Walker</td>
+                                    <td class="py-5 font-headline font-bold">Parabola</td>
+                                    <td class="py-5"><span
+                                            class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded font-label text-[10px] uppercase">Barrel-Aged
+                                            Stout</span></td>
+                                    <td class="py-5 font-label text-sm">14.0%</td>
+                                    <td class="py-5 text-right font-label text-sm">Sat Release</td>
+                                </tr>
+                                <tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+                                    <td class="py-5 font-label text-xs text-primary">Kona</td>
+                                    <td class="py-5 font-headline font-bold">Big Wave</td>
+                                    <td class="py-5"><span
+                                            class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded font-label text-[10px] uppercase">Golden
+                                            Ale</span></td>
+                                    <td class="py-5 font-label text-sm">4.4%</td>
+                                    <td class="py-5 text-right font-label text-sm">In Stock</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Beer Finder Map -->
+                <div class="flex flex-col">
+                    <div class="flex items-center justify-between mb-10">
+                        <h2 class="text-3xl font-headline font-bold">Brewery Finder</h2>
+                        <div class="flex gap-2">
+                            <input
+                                class="bg-surface-container-highest border-none rounded-md px-4 py-2 text-sm font-label focus:ring-1 focus:ring-primary text-on-surface w-48"
+                                placeholder="ZIP or City..." type="text" />
+                            <button
+                                class="bg-primary text-on-primary font-bold p-2 rounded-md flex items-center justify-center">
+                                <span class="material-symbols-outlined">search</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="relative rounded-xl overflow-hidden h-[400px] border border-outline-variant/20 shadow-2xl">
+                        <img class="w-full h-full object-cover brightness-[0.5] contrast-[1.2]"
+                            data-alt="Stylized dark-themed topological map with glowing amber location pins indicating brewery distribution hubs."
+                            data-location="Portland, OR"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSCpl824MLYhSVYbhCttI81UOfFDzc4-i9CjCuhwWyoSH_aLnoxq0Nb-iLCe32L1ySeb3EBNaAeFq7Shc-51JL8ckrNAHk6OcLV9lRAFwlFbYCAp7Tkw0PTz7Orym6ueImCw8-JrUZ0k1YFAn-7E1nL8wyJm3IaE5jY7UueqGiyOoG71S1gG5YDDDP8V88w9dKGebEM-eoj2aYbWBsoSMgLFTuHYn8lah0VWdu4qaS-4ILW6gUKabNiM8CFP4zhJKPDomqJqojvmA" />
+                        <div class="absolute top-4 left-4 glass-panel p-4 rounded-lg border border-primary/20">
+                            <div class="font-label text-[10px] text-primary tracking-widest uppercase mb-1">Your
+                                Region</div>
+                            <div class="font-headline font-bold">Pacific Northwest</div>
+                        </div>
+                        <!-- UI Overlay Pins -->
+                        <div class="absolute top-1/4 left-1/3 group cursor-pointer">
+                            <div class="w-3 h-3 bg-primary rounded-full animate-ping absolute inset-0"></div>
+                            <div class="w-3 h-3 bg-primary rounded-full relative"></div>
+                            <div
+                                class="hidden group-hover:block absolute bottom-6 left-1/2 -translate-x-1/2 glass-panel p-2 rounded whitespace-nowrap text-[10px] font-label text-on-surface border border-primary/20">
+                                Fremont Brewing — Seattle, WA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Membership/Footer -->
+    <footer class="bg-[#0E0E0E] pt-24 pb-12 w-full px-8 border-t border-[#353534]">
+        <div class="max-w-[1920px] mx-auto flex flex-col items-center gap-12">
+            <div class="max-w-3xl w-full">
+                <div class="flex flex-col md:flex-row gap-12 items-start">
+                    <div class="md:w-2/5">
+                        <h3 class="text-4xl font-headline font-extrabold tracking-tighter text-on-surface mb-4 uppercase">
+                            Get the Fresh Sheet</h3>
+                        <p class="text-on-surface-variant mb-6 font-light leading-relaxed">
+                            As a licensee, stay up to date with our latest product arrivals, news and events by
+                            subscribing to our Weekly Fresh Sheet.</p>
+                        <p class="text-primary font-label text-xs tracking-widest uppercase">Bringing Canada the best in craft beer 🍺</p>
+                    </div>
+                    <form class="md:w-3/5 flex flex-col gap-4 w-full">
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">First Name <span class="text-primary">*</span></label>
+                                <input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" type="text" required />
+                            </div>
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">Last Name <span class="text-primary">*</span></label>
+                                <input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" type="text" required />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">Email <span class="text-primary">*</span></label>
+                            <input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" type="email" required />
+                        </div>
+                        <div>
+                            <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">Message</label>
+                            <textarea class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all resize-none" rows="3" placeholder="Write us something if you feel like it!"></textarea>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">License Name <span class="text-primary">*</span></label>
+                                <input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" type="text" required />
+                            </div>
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">License # <span class="text-primary">*</span></label>
+                                <input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" type="text" placeholder="Licensee #" required />
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">Province <span class="text-primary">*</span></label>
+                                <select class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all" required>
+                                    <option value="Alberta">Alberta</option>
+                                    <option value="British Columbia">British Columbia</option>
+                                    <option value="Manitoba">Manitoba</option>
+                                    <option value="New Brunswick">New Brunswick</option>
+                                    <option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
+                                    <option value="Northwest Territories">Northwest Territories</option>
+                                    <option value="Nova Scotia">Nova Scotia</option>
+                                    <option value="Nunavut">Nunavut</option>
+                                    <option value="Ontario">Ontario</option>
+                                    <option value="Prince Edward Island">Prince Edward Island</option>
+                                    <option value="Quebec">Quebec</option>
+                                    <option value="Saskatchewan">Saskatchewan</option>
+                                    <option value="Yukon">Yukon</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest mb-2 block">Favorite Beer Style?</label>
+                                <select class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 text-on-surface text-sm focus:ring-1 focus:ring-primary transition-all">
+                                    <option value="">—</option>
+                                    <option value="Love them all!">Love them all!</option>
+                                    <option value="IPAs">IPAs</option>
+                                    <option value="Sours">Sours</option>
+                                    <option value="Stouts or Porters">Stouts or Porters</option>
+                                    <option value="Lagers">Lagers</option>
+                                    <option value="Hazy IPAs">Hazy IPAs</option>
+                                    <option value="DIPAs or TIPAs">DIPAs or TIPAs</option>
+                                    <option value="Belgian Strong Ales">Belgian Strong Ales</option>
+                                    <option value="Wheat Beers/Hefeweizens">Wheat Beers/Hefeweizens</option>
+                                    <option value="Fruit Beers">Fruit Beers</option>
+                                    <option value="Barley Wines">Barley Wines</option>
+                                    <option value="Saisons">Saisons</option>
+                                    <option value="Gose">Gose</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="bg-[#FFBF00] text-[#261A00] font-label font-bold px-8 py-4 rounded-md tracking-[0.2em] hover:scale-[0.98] transition-transform uppercase mt-2 w-full sm:w-auto self-start">
+                            Sign Up
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="w-full h-[1px] bg-outline-variant/10"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center w-full gap-8">
+                <div class="text-lg font-black text-[#E5E2E1] font-headline tracking-tighter">beerthirst.com</div>
+                <div class="flex gap-8">
+                    <a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-[#E5E2E1]/40 hover:text-[#FFBF00] transition-colors"
+                        href="#">Terms of Service</a>
+                    <a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-[#E5E2E1]/40 hover:text-[#FFBF00] transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-[#E5E2E1]/40 hover:text-[#FFBF00] transition-colors"
+                        href="#">Contact</a>
+                    <a class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-[#E5E2E1]/40 hover:text-[#FFBF00] transition-colors"
+                        href="#">Advertise</a>
+                </div>
+                <div class="font-['Space_Grotesk'] text-[10px] uppercase tracking-widest text-[#E5E2E1]/30">
+                    © 2025 beerthirst.com. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
